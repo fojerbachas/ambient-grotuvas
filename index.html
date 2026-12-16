@@ -147,7 +147,7 @@ const rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
 let cur=Math.min(store.get('amb-scene',0)|0,S.length-1),prev=cur,trStart=-99;
 const TR=10,STAY=90;
 let sceneAt=performance.now()/1000;
-const pw={snow:0,rain:0,dust:0,fly:0};pw[S[cur].p]=1;
+const pw={snow:0,rain:0,dust:0,fly:0};if(S[cur].p in pw)pw[S[cur].p]=1;
 
 // particles
 const R=Math.random;
